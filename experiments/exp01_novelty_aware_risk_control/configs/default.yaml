@@ -1,0 +1,63 @@
+experiment_name: exp01_novelty_aware_risk_control
+analysis_alpha: 0.10
+alphas:
+  - 0.05
+  - 0.10
+  - 0.20
+binning:
+  variable: D_sim
+  strategy: quantile
+  n_bins: 5
+  min_bin_calibration_n: 12
+  missing_label: MISSING
+paths:
+  handoff_tar: inputs/archived/handoff_pose_mainline.tar.gz
+model_order:
+  - diffdock
+  - unimolv2
+  - vina
+method_configs:
+  global_base:
+    calibrator: raw_score_logreg
+    threshold_mode: global
+    feature_set:
+      use_raw_score: true
+      use_posebusters: false
+      use_d_sim: false
+      use_similarity_triplet: false
+  novelty_bin_threshold:
+    calibrator: raw_score_logreg
+    threshold_mode: by_bin
+    feature_set:
+      use_raw_score: true
+      use_posebusters: false
+      use_d_sim: false
+      use_similarity_triplet: false
+  novelty_feature_calibrator:
+    calibrator: feature_logreg
+    threshold_mode: global
+    feature_set:
+      use_raw_score: true
+      use_posebusters: true
+      use_d_sim: true
+      use_similarity_triplet: false
+  novelty_feature_plus_bin_threshold:
+    calibrator: feature_logreg
+    threshold_mode: by_bin
+    feature_set:
+      use_raw_score: true
+      use_posebusters: true
+      use_d_sim: true
+      use_similarity_triplet: false
+calibration:
+  model_type: logistic_regression
+  cv_folds: 5
+  random_state: 20260323
+  max_iter: 2000
+  class_weight: balanced
+evaluation:
+  success_column: top1_success
+  raw_score_column: raw_score_top1
+  prediction_available_column: prediction_available
+  include_external_split: true
+  external_bin_fallback_to_global: true

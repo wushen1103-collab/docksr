@@ -1,0 +1,7 @@
+cohort_name,source_split,selection_rule,row_count,cohort_type,rationale
+main_test_base,main_test,scope == main_test,195,internal_reference,Reference PLINDER main-test cohort used to anchor the harder-subset comparison.
+main_test_low_dsim_q10,main_test,D_sim <= 0.740600 (main-test lowest decile),20,internal_harder,Harder internal subset defined by the lowest-decile novelty proxy tail within pooled PLINDER main test.
+external_base,external,scope == external,1312,external_base,Reference PoseX external cohort.
+external_ref_low_conf_q25,external,reference line p_hat <= 0.180713 using vina / novelty_bin_threshold / alpha=0.10,326,external_harder,Lower-confidence external tail under the most interpretable exp01 external line with non-zero coverage.
+external_ref_low_conf_q10,external,reference line p_hat <= 0.092027 using vina / novelty_bin_threshold / alpha=0.10,131,external_harder,Most adverse low-confidence external decile under the same reference line.
+external_ref_accepted_failed,external,reference line accepted_failed == 1 using vina / novelty_bin_threshold / alpha=0.10,216,external_harder,Failure-enriched subset among samples that the reference risk-control line accepted but still failed.

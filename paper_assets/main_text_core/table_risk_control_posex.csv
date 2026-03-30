@@ -1,0 +1,10 @@
+model,dataset_name,stratum,alpha,t_alpha,N,coverage,accepted_success,accepted_risk,accepted_risk_cp95_upper,rejected_success,p_hat_nonnull_n,failure_reason
+diffdock,POSEX-TEST,cross-docking,0.05,1.1,1312,0.0,0.0,1.0,1.0,0.0,0,
+diffdock,POSEX-TEST,cross-docking,0.1,0.8324732903259253,1312,0.0,0.0,1.0,1.0,0.0,0,
+diffdock,POSEX-TEST,cross-docking,0.2,0.6383167451421822,1312,0.0,0.0,1.0,1.0,0.0,0,
+unimolv2,POSEX-TEST,cross-docking,0.05,1.1,1312,0.0,0.0,1.0,1.0,0.0663109756097561,0,
+unimolv2,POSEX-TEST,cross-docking,0.1,1.1,1312,0.0,0.0,1.0,1.0,0.0663109756097561,0,
+unimolv2,POSEX-TEST,cross-docking,0.2,1.1,1312,0.0,0.0,1.0,1.0,0.0663109756097561,0,
+vina,POSEX-TEST,cross-docking,0.05,1.1,1312,0.0,0.0,1.0,1.0,0.04878048780487805,1304,
+vina,POSEX-TEST,cross-docking,0.1,1.1,1312,0.0,0.0,1.0,1.0,0.04878048780487805,1304,
+vina,POSEX-TEST,cross-docking,0.2,1.1,1312,0.0,0.0,1.0,1.0,0.04878048780487805,1304,

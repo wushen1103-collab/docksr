@@ -1,0 +1,16 @@
+% Compact main table for the public exp04_05 manuscript package.
+% Note: the split-conformal-style line is a limited calibration-quantile approximation, not a full conformal guarantee.
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{l l r r l r r r r r r}
+\hline
+model & exp01 method & exp01 cov. & exp01 acc. succ. & strongest simple baseline & simple cov. & simple acc. succ. & naive $\hat{p}$ cov. & naive $\hat{p}$ acc. succ. & conformal cov. & conformal acc. succ. \\
+\hline
+vina & novelty_bin_threshold & 0.1231 & 1.0000 & raw_score_threshold & 0.1231 & 1.0000 & 0.0923 & 1.0000 & 0.1897 & 0.7027 \\
+diffdock & novelty_bin_threshold & 0.6051 & 0.8305 & PoseBusters_only_threshold & 0.3077 & 0.9167 & 0.1949 & 0.9211 & 0.4923 & 0.8438 \\
+\hline
+\end{tabular}
+\caption{Main-test comparison at $\alpha=0.10$ between exp01 and stronger simple baselines in the public exp04\_05 package.}
+\label{tab:exp04_05_public_main_test}
+\end{table}

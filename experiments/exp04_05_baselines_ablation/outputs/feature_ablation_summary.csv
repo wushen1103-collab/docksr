@@ -1,0 +1,13 @@
+model,comparison,calibration_logloss_delta,main_test_accepted_success_delta,main_test_coverage_delta,external_accepted_success_delta,external_coverage_delta
+diffdock,PoseBusters_only_minus_raw_score_only,,0.07873376623376616,-0.29230769230769227,,
+diffdock,raw_score_plus_PoseBusters_minus_raw_score_only,-0.0032622733911662483,0.025412087912087822,-0.04102564102564099,,0.0
+diffdock,plus_novelty_minus_raw_score_plus_PoseBusters,-0.06484793706020153,-0.027411021814006897,0.15384615384615385,,0.0
+diffdock,novelty_aware_threshold_minus_global_threshold,0.0,-0.018499054025646333,0.04102564102564099,,0.0
+vina,PoseBusters_only_minus_raw_score_only,,,-0.13333333333333333,,
+vina,raw_score_plus_PoseBusters_minus_raw_score_only,1.4764273849221521e-05,0.0,0.0,0.0,0.0
+vina,plus_novelty_minus_raw_score_plus_PoseBusters,-0.032144691867311614,0.07692307692307687,-0.005128205128205138,0.04175420168067227,0.023628048780487798
+vina,novelty_aware_threshold_minus_global_threshold,0.0,0.0,0.0,0.0031076581576026663,0.007621951219512202
+unimolv2,PoseBusters_only_minus_raw_score_only,,,0.0,,
+unimolv2,raw_score_plus_PoseBusters_minus_raw_score_only,0.0,,0.0,,0.0
+unimolv2,plus_novelty_minus_raw_score_plus_PoseBusters,0.009287328551252139,,0.0,,0.0
+unimolv2,novelty_aware_threshold_minus_global_threshold,0.0,,0.0,,0.0

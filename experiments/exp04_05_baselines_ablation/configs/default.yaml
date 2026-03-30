@@ -1,0 +1,57 @@
+main_alpha: 0.10
+alphas:
+  - 0.05
+  - 0.10
+  - 0.20
+models:
+  - diffdock
+  - vina
+  - unimolv2
+simple_baselines:
+  - raw_score_threshold
+  - PoseBusters_only_threshold
+  - raw_score_plus_PoseBusters_simple_rule
+  - naive_p_hat_threshold
+  - split_conformal_style_baseline
+ablation_variants:
+  raw_score_only:
+    features:
+      - raw_score_aligned
+  PoseBusters_only:
+    features:
+      - posebusters_pass
+      - posebusters_violation_count
+      - posebusters_keyfail_count
+  raw_score_plus_PoseBusters:
+    features:
+      - raw_score_aligned
+      - posebusters_pass
+      - posebusters_violation_count
+      - posebusters_keyfail_count
+  raw_score_plus_PoseBusters_plus_novelty:
+    features:
+      - raw_score_aligned
+      - posebusters_pass
+      - posebusters_violation_count
+      - posebusters_keyfail_count
+      - D_sim
+      - P_sim
+      - K_sim
+      - L_sim
+paths:
+  exp01_config: experiments/exp01_novelty_aware_risk_control/configs/default.yaml
+  exp01_summary_main_metrics: experiments/exp01_novelty_aware_risk_control/outputs/summary_main_metrics.csv
+  exp01_summary_thresholds: experiments/exp01_novelty_aware_risk_control/outputs/summary_thresholds.csv
+  exp01_local_proxy: experiments/exp01_novelty_aware_risk_control/outputs/local_plinder_novelty_proxy.csv
+  exp03_comparison: experiments/exp03_verifier_reranker_baseline/outputs/raw_vs_reranker_vs_acceptance.csv
+  handoff_tar: inputs/archived/handoff_pose_mainline.tar.gz
+probability_metrics:
+  ece_bins: 10
+calibration:
+  cv_folds: 5
+  random_state: 310
+  max_iter: 2000
+  class_weight: balanced
+binning:
+  min_bin_calibration_n: 15
+  missing_label: MISSING

@@ -1,0 +1,42 @@
+main_alpha: 0.10
+alphas:
+  - 0.05
+  - 0.10
+  - 0.20
+models:
+  - diffdock
+  - vina
+  - unimolv2
+novelty_aware_methods:
+  - novelty_bin_threshold
+  - novelty_feature_calibrator
+  - novelty_feature_plus_bin_threshold
+paths:
+  exp01_config: experiments/exp01_novelty_aware_risk_control/configs/default.yaml
+  exp01_summary_main_metrics: experiments/exp01_novelty_aware_risk_control/outputs/summary_main_metrics.csv
+  exp01_local_proxy: experiments/exp01_novelty_aware_risk_control/outputs/local_plinder_novelty_proxy.csv
+  exp02_sample_level_master: experiments/exp02_posex_failure_taxonomy/outputs/posex_sample_level_master.csv.gz
+  handoff_tar: inputs/archived/handoff_pose_mainline.tar.gz
+verifier:
+  cv_folds: 5
+  random_state: 310
+  max_iter: 2000
+  class_weight: balanced
+  threshold_rule: calibration_oof_max_f1
+feature_sets:
+  verifier_score_only:
+    - raw_score_aligned
+  verifier_feature_based:
+    - raw_score_aligned
+    - prediction_available
+    - pred_rank_count
+    - pred_topk_score_mean
+    - pred_topk_score_std
+    - pred_score_gap_12
+    - posebusters_pass
+    - posebusters_violation_count
+    - posebusters_keyfail_count
+    - D_sim
+    - P_sim
+    - K_sim
+    - L_sim
