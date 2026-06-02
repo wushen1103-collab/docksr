@@ -52,7 +52,7 @@ method_configs:
 calibration:
   model_type: logistic_regression
   cv_folds: 5
-  random_state: 20260323
+  random_state: 42
   max_iter: 2000
   class_weight: balanced
 evaluation:

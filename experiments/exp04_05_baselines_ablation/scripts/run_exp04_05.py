@@ -1085,7 +1085,7 @@ def main():
         summary_lines.append(
             f"{row['model']}: exp01_beats_simple_baselines={row['exp01_beats_simple_baselines']}, exp01_beats_naive_p_hat={row['exp01_beats_naive_p_hat']}, novelty_material_help={row['novelty_material_help']}, gain_driver={row['gain_driver']}"
         )
-    write_text(output_dir / "final_summary.txt", "\n".join(summary_lines) + "\n")
+    write_text(output_dir / "run_summary.txt", "\n".join(summary_lines) + "\n")
     write_text(output_dir / "run_complete.flag", "completed\n")
 
     manifest = {

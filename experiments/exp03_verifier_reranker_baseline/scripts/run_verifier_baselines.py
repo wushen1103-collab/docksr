@@ -296,7 +296,7 @@ def fit_verifier(df: pd.DataFrame, model_name: str, baseline_name: str, feature_
 
     fit_status = "ok"
     try:
-        oof_scores, final_model = exp01_common.fit_oof_logistic(
+        oof_scores, fitted_model = exp01_common.fit_oof_logistic(
             X=X_cal,
             y=y_cal,
             cv_folds=int(config["verifier"]["cv_folds"]),
@@ -304,7 +304,7 @@ def fit_verifier(df: pd.DataFrame, model_name: str, baseline_name: str, feature_
             max_iter=int(config["verifier"]["max_iter"]),
             class_weight=config["verifier"]["class_weight"],
         )
-        model_scores = pd.Series(final_model.predict_proba(X_all)[:, 1], index=df.index, dtype=float)
+        model_scores = pd.Series(fitted_model.predict_proba(X_all)[:, 1], index=df.index, dtype=float)
     except Exception as exc:
         fit_status = f"constant_fallback:{exc}"
         fallback_value = float(y_cal.mean()) if len(y_cal) > 0 else 0.0
@@ -597,7 +597,7 @@ def build_claim_safety_note(existing_rerankers: list[str], model_summary: pd.Dat
     return "\n".join(lines) + "\n"
 
 
-def build_final_summary(model_summary: pd.DataFrame) -> str:
+def build_run_summary(model_summary: pd.DataFrame) -> str:
     vina_row = model_summary.loc[model_summary["model"].astype(str).eq("vina")]
     diffdock_row = model_summary.loc[model_summary["model"].astype(str).eq("diffdock")]
     unimolv2_row = model_summary.loc[model_summary["model"].astype(str).eq("unimolv2")]
@@ -699,8 +699,8 @@ def main():
 
     claim_note = build_claim_safety_note(existing_rerankers, model_summary)
     write_text(output_dir / "claim_safety_note.txt", claim_note)
-    final_summary = build_final_summary(model_summary)
-    write_text(output_dir / "final_summary.txt", final_summary)
+    run_summary = build_run_summary(model_summary)
+    write_text(output_dir / "run_summary.txt", run_summary)
 
     write_text(output_dir / "run_complete.flag", "completed\n")
 

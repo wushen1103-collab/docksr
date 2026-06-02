@@ -171,9 +171,7 @@ def maybe_find_second_external(config: dict) -> tuple[bool, list[str], list[str]
             "Conclusion: stronger-shift validation is included as supporting evidence rather than as a second external-benchmark comparison.",
         ]
     )
-    return usable, raw_candidates, usable_eval_hits, "
-".join(note_lines) + "
-"
+    return usable, raw_candidates, usable_eval_hits, "\n".join(note_lines) + "\n"
 
 
 def build_cohort_definitions(config: dict, proxy_df: pd.DataFrame, exp02_master: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, set[str]], dict]:
@@ -859,7 +857,7 @@ def build_claim_safety_note(second_external_found: bool) -> str:
     return "\n".join(lines) + "\n"
 
 
-def build_final_summary(second_external_found: bool, model_summary_df: pd.DataFrame, consistent_pattern: str) -> str:
+def build_run_summary(second_external_found: bool, model_summary_df: pd.DataFrame, consistent_pattern: str) -> str:
     lines = [
         "expF final summary",
         "",
@@ -966,8 +964,8 @@ def main():
     claim_note = build_claim_safety_note(second_external_found)
     write_text(output_dir / "claim_safety_note.txt", claim_note)
 
-    final_summary = build_final_summary(second_external_found, model_summary_df, consistent_pattern)
-    write_text(output_dir / "final_summary.txt", final_summary)
+    run_summary = build_run_summary(second_external_found, model_summary_df, consistent_pattern)
+    write_text(output_dir / "run_summary.txt", run_summary)
 
     run_complete_flag = output_dir / "run_complete.flag"
     run_complete_flag.write_text("completed\n", encoding="utf-8")

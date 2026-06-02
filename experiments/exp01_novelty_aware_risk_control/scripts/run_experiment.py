@@ -219,7 +219,7 @@ def fit_method_scores(
     fit_status = "ok"
 
     try:
-        oof_scores, final_model = fit_oof_logistic(
+        oof_scores, fitted_model = fit_oof_logistic(
             X=X_cal,
             y=y_cal,
             cv_folds=int(calibration_cfg["cv_folds"]),
@@ -227,7 +227,7 @@ def fit_method_scores(
             max_iter=int(calibration_cfg["max_iter"]),
             class_weight=calibration_cfg.get("class_weight"),
         )
-        model_scores = pd.Series(final_model.predict_proba(X_all)[:, 1], index=df.index, dtype=float)
+        model_scores = pd.Series(fitted_model.predict_proba(X_all)[:, 1], index=df.index, dtype=float)
     except Exception as exc:
         fit_status = f"constant_fallback:{exc}"
         fallback_score = float(y_cal.mean()) if len(y_cal) > 0 else 0.0

@@ -302,14 +302,14 @@ def fit_oof_logistic(
         model.fit(X.iloc[train_idx], y.iloc[train_idx])
         oof.iloc[valid_idx] = model.predict_proba(X.iloc[valid_idx])[:, 1]
 
-    final_model = LogisticRegression(
+    fitted_model = LogisticRegression(
         max_iter=max_iter,
         class_weight=class_weight,
         solver="lbfgs",
         random_state=random_state,
     )
-    final_model.fit(X, y)
-    return oof, final_model
+    fitted_model.fit(X, y)
+    return oof, fitted_model
 
 
 def list_output_files(output_dir: Path) -> List[str]:
